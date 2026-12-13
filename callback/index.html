@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Sign-in finished · BetterEveryday</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="site"><a class="mark" href="../">Better<span>Everyday</span></a></header>
+  <h1 id="title">Sign-in finished</h1>
+  <p id="msg">Copy the full address below and paste it into the BetterEveryday sign-in script. This page sends nothing anywhere.</p>
+  <div class="box">
+    <code class="addr" id="addr"></code>
+    <button type="button" id="copy">Copy address</button>
+    <span id="done" class="meta" aria-live="polite"></span>
+  </div>
+  <p class="meta">Then close this tab. The code in the address works only once and expires within minutes.</p>
+</main>
+<script>
+  const addr = location.href;
+  const q = new URLSearchParams(location.search);
+  document.getElementById("addr").textContent = addr;
+  if (q.get("error")) {
+    document.getElementById("title").textContent = "Sign-in was not completed";
+    document.getElementById("msg").textContent = "The platform returned: " + (q.get("error_description") || q.get("error")) + ". Run the sign-in script again.";
+  } else if (!q.get("code")) {
+    document.getElementById("title").textContent = "No sign-in code here";
+    document.getElementById("msg").textContent = "This page is where the platform sends you after you allow access. Start from the sign-in script.";
+  }
+  document.getElementById("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(addr); document.getElementById("done").textContent = " Copied."; }
+    catch { document.getElementById("done").textContent = " Select the address above and copy it."; }
+  });
+</script>
+</body>
+</html>
